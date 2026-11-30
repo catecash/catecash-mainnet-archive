@@ -21,6 +21,8 @@ def main():
     parser.add_argument("--url", default="http://127.0.0.1:34332/")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--through", type=int)
+    parser.add_argument("--start", type=int, default=0)
+    parser.add_argument("--anchor", help="Expected hash at the height before --start")
     args = parser.parse_args()
     with open(args.cookie, encoding="utf-8") as file:
         authorization = "Basic " + base64.b64encode(file.read().strip().encode()).decode()
@@ -41,9 +43,17 @@ def main():
     if info["chain"] != "catecash-mainnet" or genesis != GENESIS:
         raise RuntimeError("Unexpected network identity")
     tip = min(info["blocks"], args.through) if args.through is not None else info["blocks"]
+    if args.start < 0 or args.start > tip + 1:
+        raise RuntimeError("Invalid start height")
+    if args.start:
+        if not args.anchor or rpc("getblockhash", [args.start - 1]) != args.anchor:
+            raise RuntimeError("Archive anchor differs from the current chain")
+    elif args.anchor:
+        raise RuntimeError("Anchor requires --start")
     tip_hash = rpc("getblockhash", [tip])
     print(json.dumps({"type": "manifest", "network": info["chain"], "genesis": genesis,
-                      "tip_height": tip, "tip_hash": tip_hash}), flush=True)
+                      "tip_height": tip, "tip_hash": tip_hash, "start_height": args.start,
+                      "anchor_hash": args.anchor}), flush=True)
 
     def fetch(height):
         block = rpc("getblock", [str(height), 2])
@@ -52,9 +62,9 @@ def main():
             raise RuntimeError(f"Height mismatch at {height}")
         return {"type": "block", "height": height, "block": block, "raw_hex": raw_hex}
 
-    previous = None
+    previous = args.anchor
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for item in pool.map(fetch, range(tip + 1)):
+        for item in pool.map(fetch, range(args.start, tip + 1)):
             block = item["block"]
             if previous is not None and block.get("previousblockhash") != previous:
                 raise RuntimeError(f"Broken parent link at {item['height']}")

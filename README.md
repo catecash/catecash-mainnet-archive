@@ -19,6 +19,14 @@ a live explorer, and a later reorganization can change the canonical chain.
 JSONL export stream. The staging JSONL file and RPC cookie are **not** in this
 repository.
 
+## Daily updates
+
+`tools/update_archive.py` appends new blocks and pushes the updated HTML after
+checking chain identity, the previous snapshot tip, parent links, and archive
+size. It stops if the chain reorganized at or before the previous tip. The local
+runner config stays outside this repository; it contains the node hostname and
+paths to the workstation SSH key and remote RPC cookie, never the credentials.
+
 ## Rebuild a snapshot
 
 Run `tools/export_rpc.py` on a trusted node with a loopback Zebra RPC. Supply
