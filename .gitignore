@@ -1,0 +1,4 @@
+*.jsonl
+*.cookie
+__pycache__/
+*.pyc
