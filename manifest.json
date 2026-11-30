@@ -2,9 +2,17 @@
   "type": "manifest",
   "network": "catecash-mainnet",
   "genesis": "050bf7476db81684aeb38337fc931bd8bc4480fde43fb0a14fef172f85c5c323",
-  "tip_height": 21571,
-  "tip_hash": "00292961f411b0e313ba937901322e1bddd9b9ca935be0e435027db92de44a13",
+  "tip_height": 21647,
+  "tip_hash": "002f7d905e72a66f0f7e9011ac097a3ab574c35efccaedf0979a64af0ffefe80",
   "source_jsonl_sha256": "bda23a0efbdc094931e96caea76c523c668f8b9929d626d342dc845eb6741e76",
-  "blocks_exported": 21572,
-  "transactions_exported": 21683
+  "blocks_exported": 21648,
+  "transactions_exported": 21759,
+  "increments": [
+    {
+      "start_height": 21572,
+      "tip_height": 21647,
+      "tip_hash": "002f7d905e72a66f0f7e9011ac097a3ab574c35efccaedf0979a64af0ffefe80",
+      "jsonl_sha256": "89a6ebab405f89a3269a5f4083121791189d808a10f9ed7b9fb3721f53304da0"
+    }
+  ]
 }
