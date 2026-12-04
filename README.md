@@ -1,8 +1,8 @@
 # Catecash mainnet archive
 
-Static HTML snapshot of Catecash mainnet from genesis through height **31,853**
-(31,854 blocks and 31,995 transactions). Snapshot tip:
-`00020e5a7ed9547aa16d745626afd75a03a69eddfe74e2cfb3c9dfab7cf040f7`.
+Static HTML snapshot of Catecash mainnet from genesis through height **35,355**
+(35,356 blocks and 35,498 transactions). Snapshot tip:
+`007c0166a7c62084d613f0e165ddab60709274a78f6ef306190a0826d943aff8`.
 
 Open [the archive index](index.html), then choose a block range and block. Each
 page contains a readable transaction summary, decoded public RPC data, and raw
