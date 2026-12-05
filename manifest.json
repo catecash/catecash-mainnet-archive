@@ -2,11 +2,11 @@
   "type": "manifest",
   "network": "catecash-mainnet",
   "genesis": "050bf7476db81684aeb38337fc931bd8bc4480fde43fb0a14fef172f85c5c323",
-  "tip_height": 35355,
-  "tip_hash": "007c0166a7c62084d613f0e165ddab60709274a78f6ef306190a0826d943aff8",
+  "tip_height": 38151,
+  "tip_hash": "019966efb64045f289b01cb25f75faaefaa9e6ef02688ca5b6f2db3c4056aaa3",
   "source_jsonl_sha256": "bda23a0efbdc094931e96caea76c523c668f8b9929d626d342dc845eb6741e76",
-  "blocks_exported": 35356,
-  "transactions_exported": 35498,
+  "blocks_exported": 38152,
+  "transactions_exported": 38295,
   "increments": [
     {
       "start_height": 21572,
@@ -37,6 +37,12 @@
       "tip_height": 35355,
       "tip_hash": "007c0166a7c62084d613f0e165ddab60709274a78f6ef306190a0826d943aff8",
       "jsonl_sha256": "ba2a60e1fd6fa13915b078acd066b366cbc2ea2b47cd7af76490e9a666633453"
+    },
+    {
+      "start_height": 35356,
+      "tip_height": 38151,
+      "tip_hash": "019966efb64045f289b01cb25f75faaefaa9e6ef02688ca5b6f2db3c4056aaa3",
+      "jsonl_sha256": "95dcf0d7d35afca062cab612eb045e01512cd51d52e199188dd4d38becf9f2e3"
     }
   ]
 }
